@@ -63,7 +63,7 @@ export const home: Record<Locale, HomeContent> = {
       "breadcrumbLabel": "Hội An › Đà Nẵng › Việt Nam",
       "h1a": "Chùa Cầu Hội An",
       "h1em": "Cầu Nhật Bản (Lai Viễn Kiều)",
-      "lead": "Cầu Nhật Bản – Lai Viễn Kiều – là công trình gỗ mái ngói hơn bốn thế kỷ tuổi, nối câu chuyện thương cảng Hội An với ký ức giao thương Việt Nam, Nhật Bản và Trung Hoa.",
+      "lead": "Chùa Cầu nối Trần Phú với Nguyễn Thị Minh Khai trong phố cổ Hội An. Phân biệt ngắm cầu bên ngoài với quyền vào di tích trong vé phố cổ; xác nhận giờ cầu và gian thờ, rồi đi bộ từ điểm trả khách ngoài khu hạn chế xe.",
       "ctaPlan": "Lập kế hoạch tham quan",
       "ctaMaps": "Mở Google Maps"
     },
@@ -74,7 +74,8 @@ export const home: Record<Locale, HomeContent> = {
         "Chùa Cầu, Cầu Nhật Bản và Lai Viễn Kiều là các tên gọi của cây cầu gỗ mái ngói trong Đô thị cổ Hội An. Địa chỉ hiện nay: đường Nguyễn Thị Minh Khai, phường Hội An, thành phố Đà Nẵng. Quảng Nam là tên tỉnh trong nhiều tài liệu trước sắp xếp hành chính năm 2025.",
         "Cổng du lịch Đà Nẵng gắn nguồn gốc cầu với thương nhân Nhật Bản cuối thế kỷ XVI–đầu XVII. Phần mô tả giá trị di sản của UNESCO nói đến cây cầu gỗ thế kỷ XVIII. Đây là các cách mô tả khác nhau về nguồn gốc và công trình qua nhiều lần tu bổ, không phải bằng chứng cho một năm xây dựng duy nhất.",
         "Kiến trúc kết hợp lối qua cầu có mái với gian thờ. UNESCO ghi danh toàn Đô thị cổ Hội An năm 1999; Chùa Cầu là một thành phần của quần thể, không phải di sản được ghi danh riêng.",
-        "Theo cổng Di sản Hội An, công trình tu bổ khởi công ngày 28/12/2022 và khánh thành ngày 03/08/2024 sau gần 19 tháng. Ảnh trên trang chụp ngày 01/08/2024, là tư liệu chứ không phản ánh điều kiện hôm nay."
+        "Theo cổng Di sản Hội An, công trình tu bổ khởi công ngày 28/12/2022 và khánh thành ngày 03/08/2024 sau gần 19 tháng. Ảnh trên trang chụp ngày 01/08/2024, là tư liệu chứ không phản ánh điều kiện hôm nay.",
+        "Cầu Nhật Bản – Lai Viễn Kiều – là công trình gỗ mái ngói hơn bốn thế kỷ tuổi, nối câu chuyện thương cảng Hội An với ký ức giao thương Việt Nam, Nhật Bản và Trung Hoa."
       ],
       "timeline": [
         {
@@ -119,7 +120,7 @@ export const home: Record<Locale, HomeContent> = {
       "cards": [
         {
           "title": "Giờ trên bản đồ ≠ lịch mọi khu vực",
-          "body": "Google Maps ghi 09:00–22:00 cả tuần theo ảnh chụp danh sách ngày 02/11/2026. Đây là thông tin bên thứ ba, không bảo đảm giờ vào cầu, gian thờ hay mọi dịch vụ. Kiểm tra biển tại chỗ và thông báo của đơn vị quản lý; giờ phố đi bộ là lịch riêng."
+          "body": "Cổng du lịch Đà Nẵng, bài ngày 01/01/2026, nêu bên ngoài cả ngày; lên cầu và gian thờ 09:00–11:00, 15:00–22:00, mỗi lượt tối đa 20 khách. Ưu tiên điều tiết tại chỗ. Google Maps ghi 09:00–22:00 cả tuần theo ảnh chụp danh sách ngày 02/11/2026. Đây là thông tin bên thứ ba, không bảo đảm giờ vào cầu, gian thờ hay mọi dịch vụ. Kiểm tra biển tại chỗ và thông báo của đơn vị quản lý; giờ phố đi bộ là lịch riêng."
         },
         {
           "title": "Vé phố cổ & Chùa Cầu",
@@ -367,6 +368,10 @@ export const home: Record<Locale, HomeContent> = {
         {
           "href": "https://hoian.danang.gov.vn/gioi-thieu-chung.html",
           "label": "UBND phường Hội An: địa giới hiện hành"
+        },
+        {
+          "label": "Du lịch Đà Nẵng: giờ theo khu vực (01/01/2026)",
+          "href": "https://danangfantasticity.com/en/cac-cay-cau/chua-cau"
         }
       ]
     }
@@ -400,7 +405,7 @@ export const home: Record<Locale, HomeContent> = {
       "breadcrumbLabel": "Hội An › Đà Nẵng › Vietnam",
       "h1a": "Chùa Cầu Hội An",
       "h1em": "Japanese Covered Bridge",
-      "lead": "The Japanese Covered Bridge – Lai Viễn Kiều – is a tiled-roof timber bridge over four centuries old, linking the story of the Hội An trading port with the shared memory of Vietnamese, Japanese and Chinese commerce.",
+      "lead": "Find the Japanese Covered Bridge between Trần Phú and Nguyễn Thị Minh Khai in Hội An Ancient Town. Distinguish exterior views from old-town ticket access, check bridge and shrine hours, and walk in from a drop-off outside traffic restrictions.",
       "ctaPlan": "Plan your visit",
       "ctaMaps": "Open Google Maps"
     },
@@ -411,7 +416,8 @@ export const home: Record<Locale, HomeContent> = {
         "Chùa Cầu, the Japanese Covered Bridge and Lai Viễn Kiều name the roofed timber bridge in Hội An Ancient Town. Its current address is Nguyễn Thị Minh Khai, Hội An ward, Đà Nẵng. Older sources use Quảng Nam, the province before the 2025 administrative changes.",
         "Đà Nẵng’s tourism portal associates its origins with Japanese merchants in the late 16th–early 17th century. UNESCO’s heritage description refers to an 18th-century wooden bridge. These source descriptions concern a monument rebuilt and repaired over time; they do not establish one construction year for every part.",
         "The structure combines a covered crossing with a shrine. UNESCO inscribed Hội An Ancient Town in 1999; the bridge is part of that ensemble, rather than a separately inscribed World Heritage property.",
-        "The Hội An heritage portal reports restoration starting on 28 December 2022 and an inauguration on 3 August 2024 after nearly 19 months. The photographs here date from 1 August 2024 and do not show today’s access conditions."
+        "The Hội An heritage portal reports restoration starting on 28 December 2022 and an inauguration on 3 August 2024 after nearly 19 months. The photographs here date from 1 August 2024 and do not show today’s access conditions.",
+        "The Japanese Covered Bridge – Lai Viễn Kiều – is a tiled-roof timber bridge over four centuries old, linking the story of the Hội An trading port with the shared memory of Vietnamese, Japanese and Chinese commerce."
       ],
       "timeline": [
         {
@@ -456,7 +462,7 @@ export const home: Record<Locale, HomeContent> = {
       "cards": [
         {
           "title": "Map hours are a dated listing",
-          "body": "Google Maps listed 09:00–22:00 every day in a listing snapshot dated 2 November 2026. This third-party schedule does not guarantee entry to the bridge, shrine or surrounding services. Check management notices and signs; pedestrian-zone hours are separate."
+          "body": "The Da Nang tourism portal, dated 1 January 2026, lists exterior viewing all day, with bridge and shrine access 09:00–11:00 and 15:00–22:00, up to 20 visitors per batch. Follow on-site access controls. Google Maps listed 09:00–22:00 every day in a listing snapshot dated 2 November 2026. This third-party schedule does not guarantee entry to the bridge, shrine or surrounding services. Check management notices and signs; pedestrian-zone hours are separate."
         },
         {
           "title": "Old Town tickets and the bridge",
@@ -704,6 +710,10 @@ export const home: Record<Locale, HomeContent> = {
         {
           "href": "https://hoian.danang.gov.vn/gioi-thieu-chung.html",
           "label": "Hội An ward government: current administration"
+        },
+        {
+          "label": "Da Nang Tourism: area-specific hours (1 January 2026)",
+          "href": "https://danangfantasticity.com/en/cac-cay-cau/chua-cau"
         }
       ]
     }
@@ -737,7 +747,7 @@ export const home: Record<Locale, HomeContent> = {
       "breadcrumbLabel": "會安 › 峴港 › 越南",
       "h1a": "會安日本廊橋",
       "h1em": "Chùa Cầu / 來遠橋",
-      "lead": "日本廊橋（來遠橋）是一座擁有四百餘年歷史的瓦頂木橋，連結會安商港的故事，以及越南、日本與中華往來的集體記憶。",
+      "lead": "日本橋位於會安古城，銜接陳富街與阮氏明開街。外觀欣賞與古城套票的古蹟入內權益須分清；先確認橋面及祠堂開放安排，再從限行區外下車步行抵達。",
       "ctaPlan": "規劃行程",
       "ctaMaps": "開啟 Google 地圖"
     },
@@ -748,7 +758,8 @@ export const home: Record<Locale, HomeContent> = {
         "Chùa Cầu、日本廊橋與來遠橋皆指會安古鎮這座有瓦頂的木橋。現行地址為 Nguyễn Thị Minh Khai、會安坊、峴港市；2025年行政調整前的資料常記為廣南省。",
         "峴港旅遊入口網將建橋起源連結至16世紀末至17世紀初的日本商人。UNESCO的遺產說明則提到18世紀木橋。建築歷經多次修繕，這些不同來源並不能為所有構件確定同一建造年份。",
         "建築結合有頂通道與祠廟空間。UNESCO於1999年登錄的是整個會安古鎮；日本廊橋是其中一部分，並非單獨登錄的世界遺產。",
-        "會安遺產入口網記載，修復於2022年12月28日動工，近19個月後於2024年8月3日舉行落成典禮。本頁照片攝於2024年8月1日，屬歷史影像，不代表今日通行情況。"
+        "會安遺產入口網記載，修復於2022年12月28日動工，近19個月後於2024年8月3日舉行落成典禮。本頁照片攝於2024年8月1日，屬歷史影像，不代表今日通行情況。",
+        "日本廊橋（來遠橋）是一座擁有四百餘年歷史的瓦頂木橋，連結會安商港的故事，以及越南、日本與中華往來的集體記憶。"
       ],
       "timeline": [
         {
@@ -793,7 +804,7 @@ export const home: Record<Locale, HomeContent> = {
       "cards": [
         {
           "title": "地圖時段不等於所有區域開放",
-          "body": "2026年11月2日的 Google 地圖清單快照列示全週 09:00–22:00。這是第三方時點資訊，不保證橋內、祠廟及周邊服務的進入時間。請核對管理公告與現場告示；步行區時段另計。"
+          "body": "峴港旅遊官方2026年1月1日文章列明：外部可全天欣賞；上橋及祠堂09:00–11:00、15:00–22:00，每批最多20人，以現場調度為準。2026年11月2日的 Google 地圖清單快照列示全週 09:00–22:00。這是第三方時點資訊，不保證橋內、祠廟及周邊服務的進入時間。請核對管理公告與現場告示；步行區時段另計。"
         },
         {
           "title": "古鎮套票與日本廊橋",
@@ -1041,6 +1052,10 @@ export const home: Record<Locale, HomeContent> = {
         {
           "href": "https://hoian.danang.gov.vn/gioi-thieu-chung.html",
           "label": "會安坊政府：現行行政資訊"
+        },
+        {
+          "label": "峴港官方旅遊：各區開放時間（2026年1月1日）",
+          "href": "https://danangfantasticity.com/en/cac-cay-cau/chua-cau"
         }
       ]
     }

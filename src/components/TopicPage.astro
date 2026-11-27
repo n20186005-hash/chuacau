@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import Footer from './Footer.astro';
+import PhotoCredit from './PhotoCredit.astro';
+import { topics, topicPath, topicAlternates, hubPath, topicUi, type Topic } from '../content/topics';
+import { localizedPath, htmlLang, type Locale } from '../i18n';
+interface Props { topic: Topic; locale: Locale; }
+const { topic, locale } = Astro.props;
+const c = topic.copy[locale], u = topicUi[locale];
+const base = Astro.site!.href, path = topicPath(topic.slug,locale), url = new URL(path,base).href;
+const related = topic.related.map(slug => topics.find(t => t.slug === slug)).filter((t): t is Topic => Boolean(t));
+const languageLinks = (['vi','en','zh'] as Locale[]).map(code=>({code,label:{vi:'VI',en:'EN',zh:'中文'}[code],href:topicPath(topic.slug,code)}));
+const jsonLd = [{ '@context':'https://schema.org', '@graph':[
+ {'@type':'Article',headline:c.title,description:c.description,inLanguage:htmlLang[locale],dateModified:'2026-11-27',mainEntityOfPage:url,author:{'@type':'Organization',name:'Chùa Cầu Editorial Team'}},
+ {'@type':'BreadcrumbList',itemListElement:[{ '@type':'ListItem',position:1,name:'Chùa Cầu',item:new URL(localizedPath('home',locale),base).href},{'@type':'ListItem',position:2,name:u.hub,item:new URL(hubPath(locale),base).href},{'@type':'ListItem',position:3,name:c.title,item:url}]},
+ {'@type':'FAQPage',mainEntity:c.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
+]}];
+---
+<Base locale={locale} title={`${c.title} | Chùa Cầu`} description={c.description} canonicalPath={path} alternates={topicAlternates(topic.slug,base)} jsonLd={jsonLd}>
+<SiteHeader locale={locale} solid languageLinks={languageLinks}/>
+<main>
+ <section class="article-hero bg-[#2a2118] py-20 text-white"><div class="shell">
+  <a class="sans underline" href={hubPath(locale)}>{u.hub}</a>
+  <h1 class="mt-6 max-w-4xl text-4xl leading-tight md:text-6xl">{c.title}</h1>
+  <p class="mt-6 max-w-3xl text-lg leading-8">{c.lead}</p>
+  <a class="btn btn-primary sans mt-8" href={topic.map}>{u.map}</a>
+ </div></section>
+ <section class="paper py-12"><div class="shell grid gap-10 lg:grid-cols-[.65fr_1.35fr]">
+  <aside class="card h-fit p-6"><h2 class="text-xl">{u.contents}</h2><ol class="mt-4 space-y-3">{c.sections.map((s,i)=><li><a class="underline" href={`#topic-${i}`}>{s.h2}</a></li>)}</ol><p class="mt-6 text-sm">{u.date}</p><p class="mt-3 text-sm">{u.credit}</p></aside>
+  <div class="space-y-8">{c.sections.map((s,i)=><section class="card p-7" id={`topic-${i}`}><h2 class="text-2xl leading-tight">{s.h2}</h2><div class="prose-vn mt-4">{s.paragraphs.map(p=><p>{p}</p>)}</div>{s.bullets && <ul class="mt-4 list-disc space-y-3 pl-5">{s.bullets.map(b=><li>{b}</li>)}</ul>}</section>)}
+  {<figure class="card p-5"><img src="/images/chua-cau-day.jpg" alt={u.photo} width="960" height="720" loading="lazy"/><figcaption class="mt-3">{u.photo}<PhotoCredit locale={locale} kind="day"/></figcaption></figure>}
+  </div>
+ </div></section>
+ <section class="bg-[#ead7b4] py-16"><div class="shell"><h2 class="text-3xl">{u.faq}</h2><div class="mt-8 space-y-4">{c.faqs.map(([q,a])=><details class="card p-6"><summary class="cursor-pointer text-lg font-bold">{q}</summary><p class="mt-4 leading-8">{a}</p></details>)}</div></div></section>
+ <section class="paper py-16"><div class="shell grid gap-10 md:grid-cols-2"><div><h2 class="text-2xl">{u.sources}</h2><p class="mt-4">{u.date}</p><ul class="mt-5 space-y-4">{topic.sources.map(s=><li><a class="underline break-words" href={s.url}>{s.label}</a></li>)}</ul></div><div><h2 class="text-2xl">{u.more}</h2><div class="mt-5 grid gap-4">{related.map(t=><a class="card block p-5" href={topicPath(t.slug,locale)}>{t.copy[locale].title}</a>)}<a class="underline" href={hubPath(locale)}>{u.hub}</a></div></div></div></section>
+</main><Footer locale={locale} routeKey="home"/>
+</Base>

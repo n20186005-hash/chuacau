@@ -4,15 +4,18 @@ import SiteHeader from '../components/SiteHeader.astro';
 import GuideContent from '../components/GuideContent.astro';
 import Footer from '../components/Footer.astro';
 import { guides } from '../content/guides';
+import TopicPage from '../components/TopicPage.astro';
+import { topics } from '../content/topics';
+export const prerender = true;
 
 export function getStaticPaths() {
   return guides.map((guide) => ({
     params: { slug: guide.slug },
-    props: { guide },
+    props: { guide, topic: topics.find(t => t.slug === guide.slug) },
   }));
 }
 
-const { guide } = Astro.props;
+const { guide, topic } = Astro.props;
 const siteUrl = Astro.site?.toString() ?? '';
 const canonicalPath = `/${guide.slug}/`;
 const canonicalUrl = siteUrl ? new URL(canonicalPath, siteUrl).href : canonicalPath;
@@ -68,8 +71,9 @@ const jsonLd = [
   },
 ];
 ---
-<Base
+{topic ? <TopicPage topic={topic} locale="vi" /> : <Base
   locale="vi"
+  noindex
   title={guide.seoTitle}
   description={guide.description}
   canonicalPath={canonicalPath}
@@ -79,4 +83,4 @@ const jsonLd = [
   <SiteHeader locale="vi" solid languageLinks={[]} />
   <GuideContent guide={guide} />
   <Footer locale="vi" routeKey="home" />
-</Base>
+</Base>}

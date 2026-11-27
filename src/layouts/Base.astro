@@ -29,7 +29,7 @@ const {
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString();
-const path = noindex ? '/404/' : canonicalPath ?? (routeKey ? localizedPath(routeKey, locale) : '/');
+const path = canonicalPath ?? (noindex ? '/404/' : routeKey ? localizedPath(routeKey, locale) : '/');
 const canonical = siteUrl ? new URL(path, siteUrl).toString() : path;
 const imageAbs = siteUrl ? new URL(image, siteUrl).toString() : image;
 const alternates = alternateOverride ?? (routeKey ? hreflangLinks(routeKey, siteUrl) : []);

@@ -47,14 +47,14 @@ type Dict = Record<string, Record<Locale, string>>;
 // Từ vựng "chrome" dùng chung (điều hướng, thẻ, chân trang, nhãn thời tiết, trang pháp lý).
 export const ui: Dict = {
   "nav": {
-    "vi": "Lịch sử|Truyền thuyết|Tham quan|Di chuyển|Tiện ích|FAQ",
-    "en": "History|Legends|Visit|Getting there|Facilities|FAQ",
-    "zh": "歷史|傳說|參觀|交通|周邊設施|常見問題"
+    "vi": "Ảnh|Đánh giá|Bản đồ|Lân cận|Cẩm nang|FAQ",
+    "en": "Gallery|Reviews|Map|Nearby|Guide|FAQ",
+    "zh": "相簿|評價|地圖|周邊|指南|常見問題"
   },
   "navAnchor": {
-    "vi": "#history|#legends|#visit|#getting-there|#facilities|#faq",
-    "en": "#history|#legends|#visit|#getting-there|#facilities|#faq",
-    "zh": "#history|#legends|#visit|#getting-there|#facilities|#faq"
+    "vi": "#gallery|#reviews|#getting-there|#nearby|#guide|#faq",
+    "en": "#gallery|#reviews|#getting-there|#nearby|#guide|#faq",
+    "zh": "#gallery|#reviews|#getting-there|#nearby|#guide|#faq"
   },
   "footerTagline": {
     "vi": "Hướng dẫn độc lập về Chùa Cầu; không thuộc đơn vị quản lý di tích hoặc cơ quan nhà nước.",
@@ -69,7 +69,7 @@ export const ui: Dict = {
   "footerCopyright": {
     "vi": "© 2026 Chùa Cầu Hội An – Hướng dẫn Di sản. Bảo lưu mọi quyền đối với thiết kế và nội dung biên soạn.",
     "en": "© 2026 Chùa Cầu Hội An – Heritage Guide. All rights reserved for the design and compiled content.",
-    "zh": "© 2026 會安日本廊橋 – 遺產導覽。設計與編寫內容之權利均予保留。"
+    "zh": "© 2026 Chùa Cầu · 版權所有。"
   },
   "footerPrivacy": {
     "vi": "Chính sách quyền riêng tư",

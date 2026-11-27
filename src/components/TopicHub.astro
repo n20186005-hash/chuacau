@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import Footer from './Footer.astro';
+import { topics, hubPath, topicPath, topicUi } from '../content/topics';
+import type { Locale } from '../i18n';
+interface Props { locale: Locale; }
+const {locale}=Astro.props, u=topicUi[locale];
+const lead={vi:'Chọn theo câu hỏi: vé, lối vào, di sản, quán ăn và hành trình từ Chùa Cầu.',en:'Plan your visit from the Japanese Covered Bridge: tickets, access, heritage, food and walking routes.',zh:'以日本橋為起點，依門票、入口、文化、餐飲及步行行程選擇文章。'}[locale];
+const langs=(['vi','en','zh'] as Locale[]).map(code=>({code,label:{vi:'VI',en:'EN',zh:'中文'}[code],href:hubPath(code)}));
+const alternates=[...langs.map(l=>({lang:l.code==='zh'?'zh-Hant':l.code,href:new URL(l.href,Astro.site).href})),{lang:'x-default',href:new URL(hubPath('vi'),Astro.site).href}];
+---
+<Base locale={locale} title={u.hub} description={lead} canonicalPath={hubPath(locale)} alternates={alternates}>
+<SiteHeader locale={locale} solid languageLinks={langs}/><main>
+<section class="article-hero bg-[#1e4051] py-20 text-white"><div class="shell"><h1 class="text-4xl md:text-6xl">{u.hub}</h1><p class="mt-6 max-w-3xl text-lg leading-8">{lead}</p></div></section>
+<section class="paper py-16"><div class="shell grid gap-5 md:grid-cols-2 xl:grid-cols-3">{topics.map(t=><a class="card block p-6" href={topicPath(t.slug,locale)}><h2 class="text-2xl">{t.copy[locale].title}</h2><p class="mt-4 leading-7">{t.copy[locale].description}</p></a>)}</div></section>
+</main><Footer locale={locale} routeKey="home"/></Base>

@@ -23,7 +23,7 @@ export const MAPS_SNAPSHOT = {
   category: {
     vi: 'Di tích lịch sử',
     en: 'Historic landmark',
-    zh: '古迹地标',
+    zh: '歷史地標',
   } satisfies Record<Locale, string>,
 };
 

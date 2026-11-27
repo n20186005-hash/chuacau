@@ -2,7 +2,7 @@
 import PhotoCredit from './PhotoCredit.astro';
 import WeatherSection from './WeatherSection.astro';
 import { home } from '../content/home';
-import { getGuide } from '../content/guides';
+import { topics, topicPath, hubPath, topicUi } from '../content/topics';
 import { t } from '../i18n';
 import { ADDRESS, MAPS_SNAPSHOT, MAPS_URL, LAST_CONTENT_REVIEWED } from '../data/site';
 import type { Locale } from '../i18n';
@@ -24,11 +24,7 @@ const featuredGuideSlugs = [
   'chua-cau-mua-mua-va-ngap-lut',
   'lich-trinh-pho-co-nua-ngay',
 ];
-const featuredGuides = locale === 'vi'
-  ? featuredGuideSlugs
-      .map((slug) => getGuide(slug))
-      .filter((guide): guide is NonNullable<ReturnType<typeof getGuide>> => Boolean(guide))
-  : [];
+const featuredGuides = featuredGuideSlugs.map(slug => topics.find(t => t.slug === slug)).filter((t): t is NonNullable<typeof t> => Boolean(t));
 const facts = {
   vi: {
     kicker: 'THÔNG TIN MỚI NHẤT',
@@ -82,12 +78,20 @@ const MAP_IFRAME = 'https://www.google.com/maps?q=15.8770873,108.3260704&output=
   </div>
 </section>
 <div class="shell py-3"><PhotoCredit locale={locale} kind="day" /></div>
-<section class="shell pb-10">
+<section class="shell py-8" aria-label={topicUi[locale].hub}>
+ <div class="grid gap-4 md:grid-cols-4">{[
+  {slug:'ban-do-va-loi-vao-chua-cau', vi:['Ở đâu?','Nối Trần Phú và Nguyễn Thị Minh Khai trong phố cổ Hội An.'],en:['Where is it?','Between Trần Phú and Nguyễn Thị Minh Khai in Hội An Ancient Town.'],zh:['在哪裡？','位於會安古城，銜接陳富街與阮氏明開街。']},
+  {slug:'ve-chua-cau',vi:['Có cần vé?','Phân biệt ngắm bên ngoài với quyền vào di tích trong vé phố cổ.'],en:['Do I need a ticket?','Separate exterior views from monument admission within the old-town ticket.'],zh:['需要門票嗎？','區分外觀欣賞與古城套票包含的古蹟入內權益。']},
+  {slug:'gio-mo-cua-chua-cau',vi:['Tham quan thế nào?','Xác nhận giờ cầu và gian thờ; giờ Maps không áp cho mọi khu vực.'],en:['How can I visit?','Check bridge and shrine access; Maps hours do not cover every area.'],zh:['如何參觀？','確認橋面及祠堂開放安排；地圖時間不代表所有區域。']},
+  {slug:'tu-da-nang-den-chua-cau',vi:['Đến bằng cách nào?','Chọn điểm trả ngoài khu hạn chế xe rồi đi bộ theo biển báo.'],en:['How do I get there?','Choose a drop-off outside traffic restrictions, then follow signed walking access.'],zh:['怎麼抵達？','在限行區外確認下車點，再依現場指示步行。']}
+ ].map(item=><a class="card block p-5" href={topicPath(item.slug,locale)}><h2 class="text-xl">{item[locale][0]}</h2><p class="mt-3 leading-7">{item[locale][1]}</p></a>)}</div>
+</section>
+<section id="reviews" class="shell pb-10">
   <div class="card p-6 md:p-7">
     <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
       <div>
         <span class="tag sans text-xs">{facts.kicker}</span>
-        <p class="mt-3 text-sm leading-6 text-[#5c4b3a]">{facts.source}</p>
+        <p class="mt-3 text-sm leading-6 text-[#5c4b3a]"><a class="underline" href="#references">{facts.source}</a></p>
       </div>
       <p class="sans text-xs uppercase tracking-[.14em] text-[#9d3b2f]">chuacau.org</p>
     </div>
@@ -280,7 +284,7 @@ const MAP_IFRAME = 'https://www.google.com/maps?q=15.8770873,108.3260704&output=
     </div>
   </section>
 
-  <section class="py-20">
+  <section id="nearby" class="py-20">
     <div class="shell">
       <div class="grid gap-8 md:grid-cols-2">
         <div>
@@ -298,31 +302,30 @@ const MAP_IFRAME = 'https://www.google.com/maps?q=15.8770873,108.3260704&output=
     </div>
   </section>
 
-  {locale === 'vi' && featuredGuides.length > 0 && (
-    <section class="paper py-20">
+  {featuredGuides.length > 0 && (
+    <section id="guide" class="paper py-20">
       <div class="shell">
-        <span class="tag sans text-xs">TRANG CHUYÊN ĐỀ</span>
-        <h2 class="section-title mt-5">Đi tiếp theo câu hỏi bạn đang có</h2>
+        <span class="tag sans text-xs">{topicUi[locale].hub}</span>
+        <h2 class="section-title mt-5">{topicUi[locale].more}</h2>
         <p class="mt-5 max-w-3xl leading-8">
-          Từ homepage này, chúng tôi đã tách thêm các trang chuyên đề để bạn không phải đọc một bài quá dài mới ra quyết định.
-          Nếu đang chuẩn bị chuyến đi, hãy bắt đầu bằng những câu hỏi thực tế nhất dưới đây.
+          {{vi:'Chọn câu hỏi để lên kế hoạch tham quan, hoặc khám phá văn hóa và các điểm gần cầu.',en:'Choose a question to plan your visit, or explore the culture and places around the bridge.',zh:'依問題規劃參觀，或探索橋畔文化與周邊景點。'}[locale]}
         </p>
         <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {featuredGuides.map((guide) => guide && (
-            <a class="card block p-6 transition-colors hover:bg-white" href={`/${guide.slug}/`}>
-              <h3 class="text-xl leading-8">{guide.title}</h3>
-              <p class="mt-3 text-sm leading-7 text-[#5c4b3a]">{guide.description}</p>
+            <a class="card block p-6 transition-colors hover:bg-white" href={topicPath(guide.slug,locale)}>
+              <h3 class="text-xl leading-8">{guide.copy[locale].title}</h3>
+              <p class="mt-3 text-sm leading-7 text-[#5c4b3a]">{guide.copy[locale].description}</p>
             </a>
           ))}
         </div>
         <div class="mt-8">
-          <a class="btn btn-primary sans" href="/cam-nang-chua-cau/">Xem toàn bộ cẩm nang Chùa Cầu</a>
+          <a class="btn btn-primary sans" href={hubPath(locale)}>{topicUi[locale].hub}</a>
         </div>
       </div>
     </section>
   )}
 
-  <section id="chup-anh" class="py-20">
+  <section id="gallery" class="py-20">
     <div class="shell">
       <span class="tag sans text-xs">{c.photo.tag}</span>
       <h2 class="section-title mt-5">{c.photo.h2}</h2>
@@ -389,7 +392,7 @@ const MAP_IFRAME = 'https://www.google.com/maps?q=15.8770873,108.3260704&output=
 
   <section class="paper py-16">
     <div class="shell">
-      <h2 class="text-2xl">{c.sources.h2}</h2>
+      <h2 id="references" class="text-2xl">{c.sources.h2}</h2>
       <p class="mt-4 max-w-4xl leading-7">{c.sources.lead}</p>
       <div class="mt-5 flex flex-wrap gap-3 sans text-sm">
         {c.sources.links.map((l) => <a class="tag" href={l.href} rel="noopener">{l.label}</a>)}

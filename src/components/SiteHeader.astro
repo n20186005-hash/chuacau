@@ -21,13 +21,13 @@ const switchLinks = languageLinks ?? (routeKey ? langs.map((l) => ({ ...l, href:
 ---
 
 { solid ? (
-  <header class="bg-[#2a2118] text-white"><div class="shell flex items-center justify-between py-6"><Logo locale={locale}/>
+  <header class="bg-[#2a2118] text-white"><div class="shell flex flex-wrap items-center justify-between gap-5 py-6"><Logo locale={locale}/>
     {switchLinks.length > 0 && (
       <nav class="flex items-center gap-4 sans text-sm" aria-label="Language">
         {switchLinks.map((l) => <a class:list={['lang-link', { active: l.code === locale }]} href={l.href} hreflang={l.code === 'zh' ? 'zh-Hant' : l.code} lang={l.code === 'zh' ? 'zh-Hant' : l.code}>{l.label}</a>)}
       </nav>
     )}
-  </div></header>
+  </div><nav class="shell flex flex-wrap gap-x-5 gap-y-3 pb-6 sans text-sm" aria-label={locale === 'zh' ? '主要導覽' : locale === 'vi' ? 'Điều hướng chính' : 'Main navigation'}>{navLabels.map((label,i)=><a class="nav-link" href={`${localizedPath('home',locale)}${navAnchors[i]}`}>{label}</a>)}</nav></header>
 ) : (
   <header class="absolute z-10 w-full text-white"><div class="shell flex items-center justify-between py-6"><Logo locale={locale}/>
     <nav class="hidden items-center gap-5 text-sm sans md:flex">
